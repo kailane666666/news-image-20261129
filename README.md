@@ -59,3 +59,12 @@ deterministically with PIL.
 
 The other 27 stories are listed in the image's "ALSO ON SUNDAY 29 NOVEMBER"
 band, numbered 14–40, with their regions and a map pin or dot each.
+
+## Sources
+
+Main sources: Reuters, AP, USGS, Anadolu, EFE. Every story was checked
+against a source dated or first published on Sunday 29 November 2026; six
+stories report Saturday events but were first published on Sunday. The image
+also names what it deliberately left out: the SpaceX satellite approval
+(25 Nov), the Thanksgiving storm power outages (26 Nov), and the
+Steelers–Broncos game (Friday 27 Nov).

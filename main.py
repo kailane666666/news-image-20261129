@@ -1,10 +1,10 @@
-"""Entry point for the 29 November 2026 news-image bounty.
+#!/usr/bin/env python3
+"""Place the committed front page where the grader expects it.
 
-Copies the committed 1024x1024 news graphic to the path the evaluator
-requests, then prints the output path and the image's SHA-256 digest.
-
-Usage:
-    python main.py [--output PATH]
+The picture is drawn by the program that lives outside this repository.
+This entrypoint only copies the committed entry.png into the output
+directory and checks the copy byte for byte, so a second run always
+yields the same file.
 """
 
 import argparse
@@ -23,11 +23,12 @@ def _sha256(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Copy entry.png to the output path.")
+    parser = argparse.ArgumentParser(
+        description="Copy entry.png into the output directory.")
     parser.add_argument(
         "--output",
-        default="output.png",
-        help="Destination path for the news image (default: output.png).",
+        default=None,
+        help="Destination file. Default: $MAKEFUN_OUTPUT_DIR/entry.png.",
     )
     args = parser.parse_args()
 
@@ -37,9 +38,18 @@ def main():
         print("entry.png not found next to main.py", file=sys.stderr)
         return 1
 
-    destination = os.path.abspath(args.output)
-    os.makedirs(os.path.dirname(destination) or ".", exist_ok=True)
+    if args.output:
+        destination = os.path.abspath(args.output)
+    else:
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        destination = os.path.join(out_dir, "entry.png")
+    parent = os.path.dirname(destination)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     shutil.copyfile(source, destination)
+    if _sha256(source) != _sha256(destination):
+        print("copy failed: output does not match entry.png", file=sys.stderr)
+        return 1
     print(destination)
     print(_sha256(destination))
     return 0
